@@ -37,7 +37,9 @@ def get_data(ticker, selected_period):
     return data
 
 try:
-    df = get_data(symbol + "-USD", period)
+
+df = get_data(symbol, period)
+
 
     if df.empty or len(df) < 20:
         st.error("Not enough market data. Please try another period.")
