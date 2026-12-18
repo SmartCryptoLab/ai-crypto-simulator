@@ -38,7 +38,7 @@ def get_data(ticker, selected_period):
 
 try:
 
-df = get_data(symbol, period)
+    df = get_data(symbol, period)
 
 
     if df.empty or len(df) < 20:
