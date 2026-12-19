@@ -150,6 +150,9 @@ if "cash" not in st.session_state:
 if "btc" not in st.session_state:
     st.session_state.btc = 0.0
 
+if "transactions" not in st.session_state:
+    st.session_state.transactions = []
+
 st.write("Starting virtual balance: $1,000")
 
 col1, col2 = st.columns(2)
