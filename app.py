@@ -230,3 +230,53 @@ if st.session_state.transactions:
     st.dataframe(history, use_container_width=True)
 else:
     st.info("No transactions yet. Try a simulated purchase!")
+    
+st.divider()
+st.header("📈 Profit & Loss Tracker")
+
+# Calculate remaining investment cost and realized profit/loss
+remaining_cost = 0.0
+realized_pnl = 0.0
+total_bought = 0.0
+
+for trade in st.session_state.transactions:
+    trade_amount = float(trade["Amount (USD)"])
+    trade_btc = float(trade["BTC"])
+
+    if trade["Type"] == "BUY":
+        remaining_cost += trade_amount
+        total_bought += trade_amount
+
+    elif trade["Type"] == "SELL" and st.session_state.btc > 0:
+        average_cost = remaining_cost / (
+            st.session_state.btc + trade_btc
+        ) if st.session_state.btc + trade_btc > 0 else 0
+
+        cost_of_sold_btc = average_cost * trade_btc
+        remaining_cost -= cost_of_sold_btc
+        realized_pnl += trade_amount - cost_of_sold_btc
+
+current_btc_value = st.session_state.btc * latest_price
+unrealized_pnl = current_btc_value - remaining_cost
+total_pnl = realized_pnl + unrealized_pnl
+
+col1, col2 = st.columns(2)
+
+col1.metric("Total Invested", f"${remaining_cost:,.2f}")
+col2.metric("Current BTC Value", f"${current_btc_value:,.2f}")
+
+col3, col4 = st.columns(2)
+
+col3.metric("Realized Profit/Loss", f"${realized_pnl:,.2f}")
+col4.metric(
+    "Unrealized Profit/Loss",
+    f"${unrealized_pnl:,.2f}"
+)
+
+st.metric("Total Profit/Loss", f"${total_pnl:,.2f}")
+
+st.caption(
+    "Educational estimates based on recorded simulated transactions. "
+    "Fees and other costs are not included."
+)
+
