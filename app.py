@@ -278,6 +278,7 @@ st.metric("Total Profit/Loss", f"${total_pnl:,.2f}")
 st.caption(
     "Educational estimates based on recorded simulated transactions. "
     "Fees and other costs are not included."
+)
     
 st.divider()
 st.header("🤖 AI Market Analysis")
