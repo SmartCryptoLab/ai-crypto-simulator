@@ -194,7 +194,7 @@ with buy_col:
     "BTC": amount / latest_price
 })
 
-            st.success("Simulated Bitcoin purchase completed!")
+            st.success("Simulated Bitcoin purchase completed!")st.rerun()
         else:
             st.error("Not enough virtual cash.")
 
@@ -212,7 +212,7 @@ with sell_col:
     "BTC": btc_to_sell
 })
 
-            st.success("Simulated Bitcoin sale completed!")
+            st.success("Simulated Bitcoin sale completed!")st.rerun()
         else:
             st.error("Not enough virtual Bitcoin.")
 
