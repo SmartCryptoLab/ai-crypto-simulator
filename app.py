@@ -331,5 +331,5 @@ st.caption(
     "of future prices or a recommendation to trade."
 )
 
-)
+
 
