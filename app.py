@@ -185,7 +185,15 @@ with buy_col:
     if st.button("Buy Bitcoin"):
         if amount <= st.session_state.cash:
             st.session_state.btc += amount / latest_price
-            st.session_state.cash -= amount
+            st.session_state.cash -= amount     
+            st.session_state.transactions.append({
+    "Type": "BUY",
+    "Date": str(pd.Timestamp.now()),
+    "Price": latest_price,
+    "Amount (USD)": amount,
+    "BTC": amount / latest_price
+})
+
             st.success("Simulated Bitcoin purchase completed!")
         else:
             st.error("Not enough virtual cash.")
@@ -196,6 +204,14 @@ with sell_col:
         if btc_to_sell <= st.session_state.btc:
             st.session_state.btc -= btc_to_sell
             st.session_state.cash += amount
+            st.session_state.transactions.append({
+    "Type": "SELL",
+    "Date": str(pd.Timestamp.now()),
+    "Price": latest_price,
+    "Amount (USD)": amount,
+    "BTC": btc_to_sell
+})
+
             st.success("Simulated Bitcoin sale completed!")
         else:
             st.error("Not enough virtual Bitcoin.")
@@ -203,3 +219,12 @@ with sell_col:
 st.caption(
     "Educational simulation only. No real money or cryptocurrency is involved."
 )
+
+st.divider()
+st.subheader("📜 Transaction History")
+
+if st.session_state.transactions:
+    history = pd.DataFrame(st.session_state.transactions)
+    st.dataframe(history, use_container_width=True)
+else:
+    st.info("No transactions yet. Try a simulated purchase!")
