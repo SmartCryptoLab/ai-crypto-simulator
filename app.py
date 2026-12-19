@@ -138,3 +138,65 @@ try:
 except Exception as error:
     st.error("Could not load market data. Please try again later.")
     st.caption(str(error))
+
+
+# VIRTUAL TRADING PORTFOLIO
+st.divider()
+st.header("💰 Virtual Trading Portfolio")
+
+if "cash" not in st.session_state:
+    st.session_state.cash = 1000.0
+
+if "btc" not in st.session_state:
+    st.session_state.btc = 0.0
+
+st.write("Starting virtual balance: $1,000")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.metric("Available Virtual Cash", f"${st.session_state.cash:,.2f}")
+
+with col2:
+    btc_value = st.session_state.btc * latest_price
+    st.metric("Bitcoin Holdings", f"${btc_value:,.2f}")
+
+st.metric(
+    "Total Portfolio Value",
+    f"${st.session_state.cash + btc_value:,.2f}"
+)
+
+st.subheader("Simulated Transactions")
+
+amount = st.number_input(
+    "Amount in USD",
+    min_value=1.0,
+    max_value=1000.0,
+    value=50.0,
+    step=10.0
+)
+
+buy_col, sell_col = st.columns(2)
+
+with buy_col:
+    if st.button("Buy Bitcoin"):
+        if amount <= st.session_state.cash:
+            st.session_state.btc += amount / latest_price
+            st.session_state.cash -= amount
+            st.success("Simulated Bitcoin purchase completed!")
+        else:
+            st.error("Not enough virtual cash.")
+
+with sell_col:
+    if st.button("Sell Bitcoin"):
+        btc_to_sell = amount / latest_price
+        if btc_to_sell <= st.session_state.btc:
+            st.session_state.btc -= btc_to_sell
+            st.session_state.cash += amount
+            st.success("Simulated Bitcoin sale completed!")
+        else:
+            st.error("Not enough virtual Bitcoin.")
+
+st.caption(
+    "Educational simulation only. No real money or cryptocurrency is involved."
+)
