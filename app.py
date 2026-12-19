@@ -330,6 +330,23 @@ st.caption(
     "Educational indicator analysis only. This is not a reliable prediction "
     "of future prices or a recommendation to trade."
 )
+st.divider()
+st.header("📊 Portfolio Performance")
+
+portfolio_value = (
+    st.session_state.cash
+    + (st.session_state.btc * latest_price)
+)
+
+st.metric(
+    "Current Portfolio Value",
+    f"${portfolio_value:,.2f}"
+)
+
+st.caption(
+    "Your current virtual portfolio value. "
+    "This is an educational simulation."
+)
 
 
 
