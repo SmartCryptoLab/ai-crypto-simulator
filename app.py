@@ -278,5 +278,57 @@ st.metric("Total Profit/Loss", f"${total_pnl:,.2f}")
 st.caption(
     "Educational estimates based on recorded simulated transactions. "
     "Fees and other costs are not included."
+    
+st.divider()
+st.header("🤖 AI Market Analysis")
+
+# Analyze moving averages
+if ma7 > ma20:
+    trend = "Bullish"
+    trend_explanation = "The 7-day average is above the 20-day average."
+elif ma7 < ma20:
+    trend = "Bearish"
+    trend_explanation = "The 7-day average is below the 20-day average."
+else:
+    trend = "Neutral"
+    trend_explanation = "The moving averages are equal."
+
+# Analyze RSI
+if latest_rsi >= 70:
+    momentum = "High"
+    rsi_explanation = "RSI is above or at 70, indicating strong recent upward momentum."
+elif latest_rsi <= 30:
+    momentum = "Low"
+    rsi_explanation = "RSI is below or at 30, indicating weak recent momentum."
+else:
+    momentum = "Moderate"
+    rsi_explanation = "RSI is between 30 and 70."
+
+st.subheader("Market Summary")
+
+col1, col2 = st.columns(2)
+col1.metric("Trend", trend)
+col2.metric("RSI Momentum", momentum)
+
+st.write("**Moving Average Analysis:**")
+st.write(trend_explanation)
+
+st.write("**RSI Analysis:**")
+st.write(rsi_explanation)
+
+st.subheader("Overall Interpretation")
+
+if trend == "Bullish" and momentum != "High":
+    st.success("The indicators show a bullish trend with no high-RSI warning.")
+elif trend == "Bearish" and momentum != "Low":
+    st.warning("The indicators show a bearish trend.")
+else:
+    st.info("The indicators show mixed or potentially extreme conditions.")
+
+st.caption(
+    "Educational indicator analysis only. This is not a reliable prediction "
+    "of future prices or a recommendation to trade."
+)
+
 )
 
